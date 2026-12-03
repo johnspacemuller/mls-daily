@@ -114,9 +114,11 @@ main.with-rail > .rail { grid-column: 2; grid-row: 1; }
 .lead .sc { --d: 26px; }
 
 /* ── Stories ──────────────────────────────────────────────────────────── */
-.bar-team { display: block; width: 32px; height: 4px; border-radius: 2px; background: var(--team); margin-bottom: 16px; }
-.lead .bar-team { width: 48px; height: 5px; margin-bottom: 20px; }
-.bar-team.two { background: linear-gradient(105deg, var(--team) 0 calc(50% - 1.5px), transparent calc(50% - 1.5px) calc(50% + 1.5px), var(--team-2) calc(50% + 1.5px)); }
+/* Team bars: square, both ends cut at 110°, the angle of the two-club split
+   (owner, 2026-12-03). The cut is the bar's height × tan 20°. */
+.bar-team { --h: 4px; display: block; width: 32px; height: var(--h); background: var(--team); margin-bottom: 16px; clip-path: polygon(calc(var(--h) * .364) 0, 100% 0, calc(100% - var(--h) * .364) 100%, 0 100%); }
+.lead .bar-team { --h: 5px; width: 48px; margin-bottom: 20px; }
+.bar-team.two { background: linear-gradient(110deg, var(--team) 0 calc(50% - 1px), transparent calc(50% - 1px) calc(50% + 1px), var(--team-2) calc(50% + 1px)); }
 .story h2 a, .story h3 a, .rows h3 a, .cc-stories h3 a { transition: color .15s; }
 .story h2 a:hover, .story h3 a:hover, .rows h3 a:hover, .cc-stories h3 a:hover { color: var(--ink-team, var(--accent)); }
 .story p { margin-top: 12px; color: var(--ink-2); max-width: 640px; }
