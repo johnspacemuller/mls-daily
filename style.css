@@ -268,7 +268,7 @@ main.reading .list > .story:first-child { padding-top: 0; }
 .dt-c { display: inline-block; margin-right: 8px; }
 .dt-next .dt-c, .day-end .de-next .dt-c { margin: 0 0 0 8px; }
 /* Sign-up foot on day pages (owner, 2026-12-03), like the email's footer. */
-.signup-foot { margin-top: 96px; }
+.signup-foot { margin-top: 96px; text-align: center; }   /* centred on the switch below it (owner, 2026-12-04) */
 .team-strip { display: block; width: 100%; height: auto; margin-bottom: 32px; }
 .sf-h { font: 700 24px/30px var(--head); letter-spacing: -0.02em; color: var(--ink); margin: 0 0 20px; }
 .sf-btn { height: 40px; padding: 0 20px; font-size: 15px; font-weight: 600; }
