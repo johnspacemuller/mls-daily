@@ -116,7 +116,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; }
 .icon-btn:hover { color: var(--ink); background: var(--rule); }
 .icon-btn[aria-current] { color: var(--ink); }
 /* Bluesky's own blue, not the grey of the other masthead icons (owner, 2026-12-04). */
-.icon-btn.bsky, .icon-btn.bsky:hover, .menu-row.bsky-row svg { color: #1185fe; }
+.icon-btn.bsky, .icon-btn.bsky:hover { color: #1185fe; }
 .search-link { display: none; }
 .tools .subscribe { margin-left: 12px; }
 .theme-btn .i-sun, [data-theme="dark"] .theme-btn .i-moon { display: none; }
@@ -453,9 +453,9 @@ main.reading .list > .story:first-child { padding-top: 0; }
   .tools { gap: 0; }
   .tools .subscribe { margin-left: 4px; }
   .tools > .bsky { display: none; }
-  .menu-open .bar nav .menu-extra { display: flex; gap: 8px; padding-top: 12px; }
-  .menu-row { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--ink-2); font: 500 15px/20px var(--body); cursor: pointer; }
-  .menu-open .bar nav a.menu-row { height: 40px; border-bottom: 1px solid var(--rule); color: var(--ink-2); font-weight: 500; }
+  /* Bluesky: a fourth row like the others, plain text (owner, 2026-12-04). */
+  .menu-open .bar nav .menu-extra { display: block; border-top: 1px solid var(--rule); }
+  .menu-open .bar nav .menu-extra a { border-bottom: 0; }
   .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: 0 -8px 0 4px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
   .bar nav { display: none; }
   .menu-open .bar nav { display: flex; flex-direction: column; position: absolute; top: 56px; left: 0; right: 0; margin: 0; height: auto; gap: 0; padding: 8px 20px 16px; background: var(--bg); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); box-shadow: 0 12px 24px rgba(0,0,0,.06); font-size: 20px; }
