@@ -28,7 +28,10 @@
     video: '<svg class="glyph" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6L8.6 5z" fill="currentColor"/></svg><span class="sr-only">Video: </span>',
     podcast: '<svg class="glyph" viewBox="0 0 10 10" aria-hidden="true"><rect x="0.5" y="3.5" width="1.6" height="3" rx=".8" fill="currentColor"/><rect x="3" y="1.5" width="1.6" height="7" rx=".8" fill="currentColor"/><rect x="5.5" y="0" width="1.6" height="10" rx=".8" fill="currentColor"/><rect x="8" y="2.5" width="1.6" height="5" rx=".8" fill="currentColor"/></svg><span class="sr-only">Podcast: </span>',
   };
-  const crest = c => '<a href="club/' + c + '.html" title="' + esc(clubs[c][0]) + '" aria-label="' + esc(clubs[c][0]) + '">' + clubs[c][1] + '</a>';
+  // A former club (relegated, PL) has no page: its crest is not a link.
+  const crest = c => clubs[c][2] === 0
+    ? '<span title="' + esc(clubs[c][0]) + '" role="img" aria-label="' + esc(clubs[c][0]) + '">' + clubs[c][1] + '</span>'
+    : '<a href="club/' + c + '.html" title="' + esc(clubs[c][0]) + '" aria-label="' + esc(clubs[c][0]) + '">' + clubs[c][1] + '</a>';
 
   let shown = 60, hits = [], terms = [];
   function url() {

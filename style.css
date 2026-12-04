@@ -126,6 +126,14 @@ main.with-rail > .rail { grid-column: 2; grid-row: 1; }
 .lead .pill-row { margin-bottom: 12px; }
 .lead h2 { font: 700 40px/44px var(--head); letter-spacing: -0.02em; text-wrap: balance; }
 .lead p { font-size: 20px; line-height: 30px; }
+
+/* Briefing: the email's paragraphs above the lead, no heading (owner, 2026-12-04).
+   Each source is a grey tag edged in the cited story's club colour, as in the email. */
+.briefing { margin: 8px 0 72px; max-width: 640px; }
+.briefing p { font: 400 18px/29px var(--body); color: var(--ink-2); margin: 0 0 18px; }
+.briefing p:last-child { margin-bottom: 0; }
+.bt { display: inline-block; vertical-align: 1px; font: 600 13px/19px var(--body); color: var(--ink-2); background: #f3f4f6; border-left: 3px solid var(--edge); padding: 0 7px 0 6px; white-space: nowrap; transition: background .15s; }
+.bt:hover { background: var(--rule); color: var(--ink); }
 .secondary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 64px; }
 .secondary h3 { font: 600 24px/30px var(--head); letter-spacing: -0.01em; text-wrap: balance; }
 .item h3, .result h3 { font: 600 19px/25px var(--head); letter-spacing: -0.005em; max-width: 640px; }
@@ -188,6 +196,11 @@ main.reading .list > .story:first-child { padding-top: 0; }
 /* The caret stands a little apart from the date it leads to (owner, 2026-12-03). */
 .dt-c { display: inline-block; margin-right: 8px; }
 .dt-next .dt-c, .day-end a + a .dt-c, .day-end span + a .dt-c { margin: 0 0 0 8px; }
+/* Sign-up foot on day pages (owner, 2026-12-03), like the email's footer. */
+.signup-foot { margin-top: 96px; }
+.team-strip { display: block; width: 100%; height: auto; margin-bottom: 32px; }
+.sf-h { font: 700 24px/30px var(--head); letter-spacing: -0.02em; color: var(--ink); margin: 0 0 20px; }
+.sf-btn { height: 40px; padding: 0 20px; font-size: 15px; font-weight: 600; }
 .day-end { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--rule); font: 500 15px/20px var(--body); }
 .day-end a { display: inline-block; padding: 12px 0; margin: -12px 0; color: var(--ink-2); transition: color .15s; }
 .day-end a:hover { color: var(--ink); }
@@ -328,7 +341,15 @@ main.reading .list > .story:first-child { padding-top: 0; }
 }
 
 /* ── Phone ────────────────────────────────────────────────────────────── */
+/* "Premier League Daily" is 189px at the phone size and needs a 375px screen to
+   share its row with search and the button. Narrower (360px Androids, 320px), it
+   scales with the screen so the masthead stays one row and the 97px sticky
+   height holds. 186px = the 20px gutters, the search button and the email
+   button; 9.45 = the wordmark's width per px of type. MLS Daily never needs it. */
+@media (max-width: 374px) { .wordmark.long { font-size: calc((100vw - 186px) / 9.45); } }
 @media (max-width: 639px) {
+  .briefing { margin-bottom: 56px; }
+  .briefing p { font-size: 17px; line-height: 27px; }
   .wrap { padding: 0 20px; }
   .masthead { position: sticky; top: 0; z-index: 10; }
   html { scroll-padding-top: 97px; }   /* the sticky masthead's height */
