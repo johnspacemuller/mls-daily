@@ -163,9 +163,9 @@ main.reading .list > .story:first-child { padding-top: 0; }
 .story .also a:hover { color: var(--ink); }
 
 /* All stories: the whole day as headlines, by club, club in the margin. */
-.all-sec { margin-top: 96px; padding-top: 32px; border-top: 1px solid var(--rule); }
+/* The heading sits above the first rule, not inside the first club (owner, 2026-12-04). */
+.all-sec { margin-top: 96px; }
 .all-grp { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 24px 0; border-top: 1px solid var(--rule); }
-.all-sec .section-h + .all-grp { border-top: 0; padding-top: 0; }
 .all-club { display: inline-flex; align-items: center; gap: 8px; align-self: start; font: 600 16px/22px var(--head); color: var(--ink); transition: color .15s; }
 .all-club:hover { color: var(--ink-team); }
 .all-list { list-style: none; margin: 0; padding: 0; }
@@ -342,10 +342,10 @@ main.reading .list > .story:first-child { padding-top: 0; }
 }
 
 /* ── Phone ────────────────────────────────────────────────────────────── */
-/* "Premier League Daily" is 189px at the phone size and needs a 407px screen to
-   share its row with search, the email button and the menu button. Narrower, it
-   scales with the screen so the masthead stays one 56px row. 218px = the 20px
-   gutters, search, the email button and the menu button; 9.45 = the wordmark's
+/* "Premier League Daily" is 189px at the phone size and needs a 383px screen to
+   share its row with search, Subscribe and the menu button. Narrower, it
+   scales with the screen so the masthead stays one 56px row. 194px = the 20px
+   gutters, search, Subscribe and the menu button; 9.45 = the wordmark's
    width per px of type. MLS Daily never needs it. */
 @media (max-width: 382px) { .wordmark.long { font-size: calc((100vw - 194px) / 9.45); } }
 @media (max-width: 639px) {
