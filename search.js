@@ -21,7 +21,17 @@
   const hay = items.map(i => norm(i[1] + ' ' + i[2] + ' ' + i[3] + ' ' + i[5].map(c => clubs[c][0]).join(' ')));
   const heds = items.map(i => norm(i[1]));
   const filtersEl = document.querySelector('.search-filters');
-  const mark = (text, terms) => { let h = esc(text); for (const t of terms) { if (t.length < 2) continue; h = h.replace(new RegExp('\\b(' + reEsc(t) + ')', 'ig'), '<mark>$1</mark>'); } return h; };
+  // One pass over the RAW text, escaping between matches: marking the escaped HTML term
+  // by term let a later term match inside an earlier <mark> tag ("toronto ma") or an
+  // entity ("amp" in "&amp;"), and the result rendered as broken markup.
+  const mark = (text, terms) => {
+    const ts = terms.filter(t => t.length >= 2).sort((a, b) => b.length - a.length);
+    if (!ts.length) return esc(text);
+    const re = new RegExp('\\b(?:' + ts.map(reEsc).join('|') + ')', 'ig');
+    let h = '', at = 0;
+    for (const m of String(text).matchAll(re)) { h += esc(text.slice(at, m.index)) + '<mark>' + esc(m[0]) + '</mark>'; at = m.index + m[0].length; }
+    return h + esc(String(text).slice(at));
+  };
   const nb = h => h.replace(/\b(\d+)-(\d+)\b/g, '<span class="nb">$1-$2</span>');
   const fmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', ...(d.slice(0, 4) !== year ? { year: 'numeric' } : {}) });
   const GLYPH = {
