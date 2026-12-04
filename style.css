@@ -347,7 +347,7 @@ main.reading .list > .story:first-child { padding-top: 0; }
    scales with the screen so the masthead stays one 56px row. 218px = the 20px
    gutters, search, the email button and the menu button; 9.45 = the wordmark's
    width per px of type. MLS Daily never needs it. */
-@media (max-width: 406px) { .wordmark.long { font-size: calc((100vw - 218px) / 9.45); } }
+@media (max-width: 382px) { .wordmark.long { font-size: calc((100vw - 194px) / 9.45); } }
 @media (max-width: 639px) {
   .briefing { margin-bottom: 56px; }
   .briefing p { font-size: 17px; line-height: 27px; }
