@@ -115,6 +115,8 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; }
 .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--nav); cursor: pointer; transition: color .15s, background .15s; }
 .icon-btn:hover { color: var(--ink); background: var(--rule); }
 .icon-btn[aria-current] { color: var(--ink); }
+/* Bluesky's own blue, not the grey of the other masthead icons (owner, 2026-12-04). */
+.icon-btn.bsky, .icon-btn.bsky:hover, .menu-row.bsky-row svg { color: #1185fe; }
 .search-link { display: none; }
 .tools .subscribe { margin-left: 12px; }
 .theme-btn .i-sun, [data-theme="dark"] .theme-btn .i-moon { display: none; }
