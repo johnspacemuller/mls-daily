@@ -173,7 +173,9 @@ main.with-rail > .rail { grid-column: 2; grid-row: 1; }
 .pill { display: inline-flex; align-items: center; gap: 5px; font: 500 14px/18px var(--body); color: var(--src); white-space: nowrap; transition: color .15s; }
 .pill:hover { color: var(--ink-team, var(--ink)); }
 .pill-row .crests + .pill { margin-left: -3px; }
-.pill + .meta::before { content: "·"; margin-right: 8px; }
+.by { font: 400 14px/18px var(--body); color: var(--meta); }
+.by::before { content: "|"; margin-right: 8px; }
+.pill + .meta::before, .by + .meta::before { content: "·"; margin-right: 8px; }
 .meta { font: 400 13px/18px var(--body); color: var(--meta); }
 .glyph { width: 10px; height: 10px; flex: none; }
 .crests { display: inline-flex; align-items: center; gap: 4px; margin-right: 4px; }
