@@ -1,4 +1,4 @@
-/* MLS Daily — site prototype. The design record is site/README.md.
+/* MLS Daily — the site. Design decisions: main/docs/history/site-design.md.
 
    Type. Inter Tight for headlines, Source Sans 3 for everything else.
      Headlines   lead 40/44 · club lead 34/38 · secondary 24/30 · club secondary 21/27
@@ -403,7 +403,6 @@ main.reading .list > .story:first-child { padding-top: 0; }
 .link-btn { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
 .link-btn:hover { text-decoration-thickness: 2px; }
 .result p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.empty { margin-top: 48px; color: var(--meta); }
 .more { display: block; margin: 32px auto 0; height: 40px; padding: 0 20px; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); font: 500 15px/20px var(--body); color: var(--ink-2); cursor: pointer; transition: border-color .15s, color .15s; }
 .more:hover { border-color: var(--meta); color: var(--ink); }
 
