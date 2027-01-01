@@ -44,6 +44,19 @@
 <script>(() => {
   // Counts page views and clicks out to articles. Sends the page and the link, nothing about the reader.
   if (location.hostname !== 'mlsdaily.site' || navigator.webdriver || /bot|crawl|spider|headless/i.test(navigator.userAgent)) return;
+  // ?count=off, opened once, stops counting this browser (the owner's); ?count=on undoes it.
+  const ask = (location.search.match(/[?&]count=(on|off)\b/) || [])[1];
+  let off = false;
+  try {
+    if (ask === 'off') localStorage.setItem('count', 'off');
+    if (ask === 'on') localStorage.removeItem('count');
+    off = localStorage.getItem('count') === 'off';
+  } catch (e) {}
+  if (ask) {
+    history.replaceState(null, '', location.pathname);
+    alert(ask === 'on' ? 'Visits from this browser are counted.' : off ? 'Visits from this browser are no longer counted.' : 'This browser blocks storage, so it could not be switched off.');
+  }
+  if (off) return;
   const send = (e, u) => fetch('https://n8n.futiapp.com/site-count?e=' + e + '&p=' + encodeURIComponent(location.pathname) + (u ? '&u=' + encodeURIComponent(u) : ''),
     { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true }).catch(() => {});
   const onClick = ev => {
