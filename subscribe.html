@@ -39,5 +39,19 @@
   
   <div class="col"><h1 class="sr-only">Get it by email</h1><div class="signup"><iframe data-tally-src="https://tally.so/embed/LZdjll?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="320" frameborder="0" marginheight="0" marginwidth="0" title="Sign up for MLS Daily"></iframe></div><script async src="https://tally.so/widgets/embed.js" onload="Tally.loadEmbeds()"></script></div>
 </main>
+<script>(() => {
+  // Counts page views and clicks out to articles. Sends the page and the link, nothing about the reader.
+  if (location.hostname !== 'mlsdaily.site' || navigator.webdriver || /bot|crawl|spider|headless/i.test(navigator.userAgent)) return;
+  const send = (e, u) => fetch('https://n8n.futiapp.com/site-count?e=' + e + '&p=' + encodeURIComponent(location.pathname) + (u ? '&u=' + encodeURIComponent(u) : ''),
+    { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true }).catch(() => {});
+  const onClick = ev => {
+    if (ev.button > 1) return;
+    const a = ev.target.closest('a[href^="http"]');
+    if (a && a.hostname !== location.hostname && a.hostname !== 'bsky.app') send('click', a.href);
+  };
+  send('view');
+  addEventListener('click', onClick);
+  addEventListener('auxclick', onClick);
+})();</script>
 </body>
 </html>

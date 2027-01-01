@@ -43,5 +43,19 @@
 <div class="filters search-filters" role="group" aria-label="Type" hidden><button aria-pressed="true" data-k="all">All</button><button aria-pressed="false" data-k="news">News</button><button aria-pressed="false" data-k="analysis">Analysis</button><button aria-pressed="false" data-k="matches">Matches</button><button aria-pressed="false" data-k="listen">Podcasts & video</button></div>
 <p class="count" id="status" aria-live="polite"></p><h2 class="sr-only">Results</h2><div id="results" class="list"></div><button id="more" class="more" type="button" hidden>Show more</button><script src="search.js"></script></div>
 </main>
+<script>(() => {
+  // Counts page views and clicks out to articles. Sends the page and the link, nothing about the reader.
+  if (location.hostname !== 'mlsdaily.site' || navigator.webdriver || /bot|crawl|spider|headless/i.test(navigator.userAgent)) return;
+  const send = (e, u) => fetch('https://n8n.futiapp.com/site-count?e=' + e + '&p=' + encodeURIComponent(location.pathname) + (u ? '&u=' + encodeURIComponent(u) : ''),
+    { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true }).catch(() => {});
+  const onClick = ev => {
+    if (ev.button > 1) return;
+    const a = ev.target.closest('a[href^="http"]');
+    if (a && a.hostname !== location.hostname && a.hostname !== 'bsky.app') send('click', a.href);
+  };
+  send('view');
+  addEventListener('click', onClick);
+  addEventListener('auxclick', onClick);
+})();</script>
 </body>
 </html>
